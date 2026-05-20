@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         📷 CAMERA & GALLERY PERMISSIONS
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- Akses kamera untuk foto langsung -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Baca file dari galeri (diperlukan untuk Android ≤ 12 / API 32) -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <!-- Tulis file ke penyimpanan (diperlukan untuk Android ≤ 9 / API 28) -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <!-- Android 13+ (API 33) menggunakan permission granular menggantikan READ_EXTERNAL_STORAGE -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+
+    <!-- Android 14+ (API 34) untuk akses foto parsial (partial access) -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         📍 LOCATION PERMISSIONS
+         
+         PENJELASAN PENTING:
+         
+         ACCESS_FINE_LOCATION (GPS - akurat ~1-5 meter)
+         → Gunakan ini untuk "Live location admin" karena butuh akurasi tinggi
+         → Memerlukan GPS chip aktif, boros baterai
+         → WAJIB diminta secara runtime (dangerous permission)
+         
+         ACCESS_COARSE_LOCATION (Network/WiFi - akurat ~50-300 meter)
+         → Cocok jika hanya butuh kota/area kasar
+         → Tidak perlu GPS, lebih hemat baterai
+         → Untuk kasus "live location" admin → KURANG TEPAT
+         
+         ✅ REKOMENDASI UNTUK KASUS ANDA: Gunakan FINE_LOCATION
+            karena admin perlu tahu posisi user secara akurat
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- Lokasi akurat (GPS) - WAJIB untuk live tracking admin -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <!-- Lokasi perkiraan (Network) - otomatis termasuk jika FINE_LOCATION diminta -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         ⚠️  BACKGROUND LOCATION - PERHATIAN KHUSUS!
+         
+         ACCESS_BACKGROUND_LOCATION diperlukan agar app bisa mengakses
+         lokasi BAHKAN SAAT APP TERTUTUP / tidak di foreground.
+         
+         KONSEKUENSI MENGGUNAKAN BACKGROUND LOCATION:
+         
+         1. ❗ GOOGLE REVIEW MANUAL (bisa 7-14 hari tambahan)
+            Google akan memverifikasi apakah use case Anda benar-benar
+            membutuhkan background location. Anda harus menyertakan:
+            - Video demo fitur background location
+            - Penjelasan tertulis mengapa diperlukan
+            - Link ke privacy policy yang menyebutkan background location
+         
+         2. ❗ DEKLARASI PROMINENT DISCLOSURE WAJIB
+            Anda WAJIB menampilkan dialog penjelasan yang jelas SEBELUM
+            meminta permission ini, menjelaskan mengapa lokasi background
+            dibutuhkan dan bagaimana data digunakan.
+         
+         3. ❗ Di Android 11+ (API 30), user harus membuka Settings secara
+            manual untuk mengizinkan "Allow all the time" - tidak bisa
+            lewat dialog permission biasa.
+         
+         4. ❗ Jika ditolak Google, app bisa dihapus dari Play Store.
+         
+         ALTERNATIF YANG LEBIH AMAN:
+         - Gunakan Foreground Service dengan location update
+         - Tampilkan notifikasi persisten saat tracking aktif
+         - Ini diterima Google tanpa review manual khusus
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- Uncomment HANYA jika benar-benar butuh lokasi saat app tertutup -->
+    <!-- <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" /> -->
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         🔧 FOREGROUND SERVICE (Alternatif aman untuk live tracking)
+         Gunakan ini jika ingin tracking lokasi dengan notifikasi aktif
+         ═══════════════════════════════════════════════════════════════ -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         🌐 INTERNET (untuk Firebase Auth & Firestore real-time)
+         ═══════════════════════════════════════════════════════════════ -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         📳 VIBRATION (untuk feedback notifikasi)
+         ═══════════════════════════════════════════════════════════════ -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Hardware features (tidak memblokir install di device tanpa kamera) -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+
+    <application
+        android:label="IdentiMate"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:enableOnBackInvokedCallback="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme" />
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- FileProvider untuk berbagi file dari kamera (Android 7+) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+
+    <!-- Android 12+ queries untuk intent kamera dan galeri -->
+    <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.GET_CONTENT" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.PICK" />
+            <data android:mimeType="image/*" />
+        </intent>
+    </queries>
+
+</manifest>

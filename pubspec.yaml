@@ -1,0 +1,87 @@
+# pubspec.yaml - Dependency yang diperlukan
+
+name: identimate
+description: "Aplikasi identifikasi dan tracking karyawan real-time"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ─────────────────────────────────────────────────────────────────
+  # 🔑 PERMISSION HANDLING
+  # Menangani runtime permissions untuk Android & iOS
+  # ─────────────────────────────────────────────────────────────────
+  permission_handler: ^11.3.1
+
+  # ─────────────────────────────────────────────────────────────────
+  # 📷 KAMERA & GALERI
+  # Untuk mengambil foto dari kamera dan memilih dari galeri
+  # ─────────────────────────────────────────────────────────────────
+  image_picker: ^1.1.2
+
+  # ─────────────────────────────────────────────────────────────────
+  # 📍 LOKASI
+  # Geolocator: mendapatkan posisi GPS & streaming lokasi real-time
+  # ─────────────────────────────────────────────────────────────────
+  geolocator: ^13.0.1
+
+  # ─────────────────────────────────────────────────────────────────
+  # 🔥 FIREBASE
+  # ─────────────────────────────────────────────────────────────────
+  firebase_core: ^3.6.0
+  firebase_auth: ^5.3.1
+  cloud_firestore: ^5.4.4
+  firebase_storage: ^12.3.2  # Untuk upload foto ke Firebase Storage
+
+  # ─────────────────────────────────────────────────────────────────
+  # 🎨 UI
+  # ─────────────────────────────────────────────────────────────────
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+
+# ─────────────────────────────────────────────────────────────────────
+# ⚙️  KONFIGURASI TAMBAHAN YANG DIPERLUKAN SETELAH MENAMBAH PACKAGE
+# ─────────────────────────────────────────────────────────────────────
+#
+# ANDROID - android/app/build.gradle:
+#   Pastikan minSdkVersion >= 21 (untuk permission_handler)
+#   defaultConfig {
+#     minSdkVersion 21  ← MINIMUM
+#     targetSdkVersion 34
+#   }
+#
+# ANDROID - android/gradle.properties:
+#   android.useAndroidX=true
+#   android.enableJetifier=true
+#
+# iOS - ios/Podfile:
+#   platform :ios, '13.0'  ← MINIMUM untuk permission_handler
+#
+# PERMISSION_HANDLER KHUSUS iOS:
+#   Tambahkan baris berikut ke ios/Podfile (dalam target 'Runner'):
+#   post_install do |installer|
+#     installer.pods_project.targets.each do |target|
+#       flutter_additional_ios_build_settings(target)
+#       target.build_configurations.each do |config|
+#         config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= [
+#           '$(inherited)',
+#           'PERMISSION_CAMERA=1',
+#           'PERMISSION_PHOTOS=1',
+#           'PERMISSION_LOCATION=1',
+#           'PERMISSION_NOTIFICATIONS=1',
+#         ]
+#       end
+#     end
+#   end

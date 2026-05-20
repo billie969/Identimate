@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- ═══════════════════════════════════════════════════════════════
+         📷 CAMERA & PHOTO LIBRARY PERMISSIONS
+         
+         TIPS AGAR TIDAK DITOLAK APPLE REVIEWER:
+         1. Teks harus spesifik menjelaskan FUNGSI dalam app
+         2. Jangan gunakan teks generik seperti "untuk mengambil foto"
+         3. Sebutkan manfaat langsung bagi pengguna
+         4. Teks harus dalam bahasa yang sama dengan app
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- Akses kamera untuk mengambil foto -->
+    <key>NSCameraUsageDescription</key>
+    <string>IdentiMate memerlukan akses kamera untuk memfoto profil dan dokumen verifikasi identitas Anda. Foto akan digunakan hanya untuk keperluan verifikasi akun dan tidak akan dibagikan tanpa izin Anda.</string>
+
+    <!-- Akses galeri untuk memilih foto yang sudah ada -->
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>IdentiMate memerlukan akses galeri foto untuk memilih foto profil atau dokumen identitas dari perangkat Anda. File yang Anda pilih hanya akan diunggah sesuai kebutuhan fitur yang sedang Anda gunakan.</string>
+
+    <!-- Izin menyimpan foto ke galeri (jika app mengambil foto dan menyimpannya) -->
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>IdentiMate memerlukan izin untuk menyimpan foto yang diambil melalui aplikasi ke galeri Anda, sehingga Anda dapat mengaksesnya kapan saja.</string>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         📍 LOCATION PERMISSIONS
+         
+         PENJELASAN PENTING:
+         
+         NSLocationWhenInUseUsageDescription
+         → Lokasi HANYA saat app aktif di foreground (user membuka app)
+         → Lebih mudah disetujui Apple
+         → WAJIB ada sebelum bisa request NSLocationAlwaysUsageDescription
+         → Cocok untuk: lokasi saat user aktif check-in
+         
+         NSLocationAlwaysUsageDescription  
+         → Lokasi BAHKAN SAAT app di background/tertutup
+         → Apple review SANGAT ketat untuk permission ini
+         → Anda HARUS membuktikan core functionality butuh background location
+         → Jika tidak perlu → JANGAN pakai (risiko rejection tinggi)
+         
+         NSLocationAlwaysAndWhenInUseUsageDescription
+         → Diperlukan di iOS 11+ jika Anda meminta Always permission
+         → Harus ada BERSAMA dengan NSLocationAlwaysUsageDescription
+         
+         ✅ REKOMENDASI UNTUK KASUS ANDA:
+         - Gunakan NSLocationWhenInUseUsageDescription
+         - Aktifkan tracking saat user buka halaman lokasi (foreground)
+         - Ini lebih mudah disetujui Apple dan Google Play
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- WAJIB - Lokasi saat app aktif (selalu diperlukan) -->
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>IdentiMate memerlukan akses lokasi Anda saat menggunakan aplikasi untuk menampilkan posisi real-time kepada admin tim. Data lokasi hanya dibagikan selama sesi kerja aktif dan berhenti otomatis saat Anda menutup aplikasi.</string>
+
+    <!-- Diperlukan jika Anda ingin request "Always" permission di iOS 11+ -->
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>IdentiMate memerlukan akses lokasi di latar belakang untuk memastikan kehadiran Anda tetap terpantau oleh admin selama jam kerja, bahkan saat aplikasi tidak aktif di layar. Anda dapat menonaktifkan fitur ini kapan saja melalui Pengaturan.</string>
+
+    <!-- Hanya untuk iOS 10 ke bawah (opsional) -->
+    <!-- <key>NSLocationAlwaysUsageDescription</key> -->
+    <!-- <string>...</string> -->
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         📡 MOTION & BACKGROUND MODES (opsional untuk akurasi lokasi)
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- Aktifkan Background Modes jika butuh lokasi background -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <!-- Uncomment jika perlu lokasi di background -->
+        <!-- <string>location</string> -->
+        <!-- Untuk push notification -->
+        <string>remote-notification</string>
+        <!-- Untuk fetch data di background -->
+        <!-- <string>fetch</string> -->
+    </array>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         🔔 NOTIFICATION PERMISSION (untuk notifikasi status lokasi)
+         Tidak perlu entry Info.plist - diminta via UNUserNotificationCenter
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         ⚙️  KONFIGURASI FLUTTER & APP STANDARD
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <key>CFBundleDevelopmentRegion</key>
+    <string>$(DEVELOPMENT_LANGUAGE)</string>
+
+    <key>CFBundleDisplayName</key>
+    <string>IdentiMate</string>
+
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+
+    <key>CFBundleName</key>
+    <string>identimate</string>
+
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+
+    <key>CFBundleShortVersionString</key>
+    <string>$(FLUTTER_BUILD_NAME)</string>
+
+    <key>CFBundleSignature</key>
+    <string>????</string>
+
+    <key>CFBundleVersion</key>
+    <string>$(FLUTTER_BUILD_NUMBER)</string>
+
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+
+    <key>UILaunchStoryboardName</key>
+    <string>LaunchScreen</string>
+
+    <key>UIMainStoryboardFile</key>
+    <string>Main</string>
+
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+
+    <key>UIViewControllerBasedStatusBarAppearance</key>
+    <false/>
+
+</dict>
+</plist>
